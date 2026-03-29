@@ -54,13 +54,23 @@ app.delete("/repositories/:id", (request, response) => {
 
   const repository = repositories.findIndex(r => r.id == id);
 
+  if(!repository?.id) {
+    return response.status(400).send('Bad request.')
+  }
+
   repositories.splice(repository, 1)
 
-  return response.send();
+  return response.status(204).send();
 });
 
 app.post("/repositories/:id/like", (request, response) => {
-  // TODO
+  const id = request.params.id;
+
+  repositories
+    .filter(r => r.id == id)
+    .map(r => r.likes += 1);
+  
+  return response.json(repositories);
 });
 
 module.exports = app;
